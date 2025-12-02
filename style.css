@@ -1,0 +1,114 @@
+:root {
+  --bg: #16181d;
+  --hud: #1f2229;
+  --text: #e8e9ed;
+  --muted: #a9abb3;
+  --accent: #36d399;
+  --danger: #ef4444;
+  --warn: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(800px 400px at 50% 50%, #1b1e24 0%, var(--bg) 60%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Crazy blood splatter layer */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/blood_bg.png"); /* optional blood texture */
+  background-repeat: repeat;
+  background-size: 240px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+#game {
+  display: block;
+  margin: 20px auto 10px auto;
+  border: 4px solid #ff004c;
+  background: #0a0a0a;
+  box-shadow: 0 0 20px #ff004c, 0 0 40px #00ffe7, 0 0 60px #ff004c;
+  animation: pulseGlow 2.2s infinite alternate;
+  filter: contrast(1.15) saturate(1.1);
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 20px #ff004c, 0 0 40px #00ffe7; }
+  to   { box-shadow: 0 0 40px #00ffe7, 0 0 80px #ff004c; }
+}
+
+.hud {
+  max-width: 900px;
+  margin: 16px auto 0 auto;
+  padding: 8px 12px;
+  background: var(--hud);
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+}
+.hud .stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+.hud .stats span {
+  position: relative;
+  color: #00ffe7;
+  text-shadow: 2px 2px #ff004c;
+  animation: glitch 1.2s infinite;
+}
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+.hud .tips {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.overlay {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(0,0,0,0.65);
+  animation: flicker 0.22s infinite;
+}
+.hidden { display: none; }
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.65; }
+  20%, 22%, 24%, 55% { opacity: 0.35; }
+}
+.panel {
+  background: #1e2128;
+  border: 1px solid #2a2f3a;
+  padding: 18px 22px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 280px;
+}
+.panel h1 { margin: 6px 0 10px; font-size: 22px; }
+.panel p { margin: 6px 0 18px; color: var(--muted); }
+.panel button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--accent);
+  color: #0b1115;
+  font-weight: 700;
+  cursor: pointer;
+}
+.panel button:hover { filter: brightness(1.05); }

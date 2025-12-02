@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Zombie Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud">
+    <div class="stats">
+      <span id="hp">HP: 100</span>
+      <span id="ammo">Ammo: ∞</span>
+      <span id="score">Score: 0</span>
+      <span id="wave">Wave: 1</span>
+    </div>
+    <div class="tips">WASD to move · Mouse to aim · Click to shoot · R to restart</div>
+  </div>
+
+  <canvas id="game" width="900" height="600"></canvas>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="panel">
+      <h1 id="ovTitle">Game Over</h1>
+      <p id="ovBody">Score: 0 · Wave: 1</p>
+      <button id="restartBtn">Restart (R)</button>
+    </div>
+  </div>
+
+  <!-- Preload images (optional) -->
+  <!-- Replace these paths with your actual PNGs -->
+  <img id="img-player" src="assets/player.png" alt="player" hidden />
+  <img id="img-zombie" src="assets/zombie.png" alt="zombie" hidden />
+  <img id="img-zombie-dog" src="assets/zombie_dog.png" alt="zombie dog" hidden />
+  <img id="img-mutated" src="assets/mutated.png" alt="mutated zombie" hidden />
+  <img id="img-boss" src="assets/boss.png" alt="boss zombie" hidden />
+  <img id="img-bullet" src="assets/bullet.png" alt="bullet" hidden />
+  <img id="img-bg" src="assets/background.png" alt="background" hidden />
+  <img id="img-blood" src="assets/blood.png" alt="blood" hidden />
+
+  <script src="script.js"></script>
+</body>
+</html>
